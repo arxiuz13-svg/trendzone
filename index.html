@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendZone | Tendencias Juveniles 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            --bg-principal: #0B0B0B;
+            --bg-secundario: #121212;
+            --bg-tarjeta: #1A1A1A;
+            --texto-blanco: #FFFFFF;
+            --texto-gris: #A0A0A0;
+            --morado-neon: #8A2BE2;
+            --rojo-neon: #FF0055;
+            --transicion: all 0.3s ease;
+        }
+
+        /* --- RESET DE ESTILOS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-blanco);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- MENÚ SUPERIOR (NAVBAR) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, var(--rojo-neon), var(--morado-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transicion);
+            color: var(--texto-gris);
+        }
+
+        .nav-links a:hover {
+            color: var(--texto-blanco);
+            text-shadow: 0 0 10px var(--morado-neon);
+        }
+
+        /* --- SECCIÓN INICIO (HERO BANNER) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            background: radial-gradient(circle at center, rgba(138, 43, 226, 0.15) 0%, rgba(11, 11, 11, 1) 70%), 
+                        url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1974&auto=format&fit=crop') no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--texto-gris);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            animation: fadeIn 2s ease;
+        }
+
+        .btn-interactivo {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, var(--morado-neon), var(--rojo-neon));
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(138, 43, 226, 0.4);
+            transition: var(--transicion);
+        }
+
+        .btn-interactivo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 0, 85, 0.6);
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            padding: 6rem 5% 2rem;
+        }
+
+        .titulo-seccion {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 50px;
+            height: 5px;
+            background-color: var(--rojo-neon);
+            border-radius: 2px;
+        }
+
+        /* --- SECCIÓN TENDENCIAS (TARJETAS) --- */
+        .grid-tendencias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tarjeta {
+            background-color: var(--bg-tarjeta);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transicion);
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            border-color: var(--morado-neon);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+        }
+
+        .tarjeta-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .tarjeta-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transicion);
+        }
+
+        .tarjeta:hover .tarjeta-img img {
+            transform: scale(1.05);
+        }
+
+        .tarjeta-info {
+            padding: 1.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--rojo-neon);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .tarjeta h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .tarjeta p {
+            color: var(--texto-gris);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-leer {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--texto-blanco);
+            border-bottom: 2px solid var(--morado-neon);
+            padding-bottom: 2px;
+            transition: var(--transicion);
+        }
+
+        .btn-leer:hover {
+            color: var(--morado-neon);
+        }
+
+        /* --- SECCIÓN MÚSICA & CINE (ESTILO DE CONTENEDOR MODIFICADO) --- */
+        .streaming-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background-color: var(--bg-secundario);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .streaming-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .streaming-info p {
+            color: var(--texto-gris);
+            margin-bottom: 2rem;
+        }
+
+        /* Contenedor de Imagen Limpio */
+        .imagen-wrapper {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .imagen-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: var(--transicion);
+        }
+
+        .imagen-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        /* --- GALERÍA --- */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .galeria-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transicion);
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.6);
+        }
+
+        /* --- SECCIÓN DE CONTENIDO DESTACADO --- */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        /* --- CONTACTO --- */
+        .contacto-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .info-contacto h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-contacto p {
+            color: var(--texto-gris);
+            margin-bottom: 2rem;
+        }
+
+        .rrss-ficticias a {
+            display: inline-block;
+            margin-right: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--morado-neon);
+            transition: var(--transicion);
+        }
+
+        .rrss-ficticias a:hover {
+            color: var(--rojo-neon);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--bg-secundario);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--texto-blanco);
+            font-family: inherit;
+            transition: var(--transicion);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--morado-neon);
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.2);
+        }
+
+        .btn-enviar {
+            padding: 1rem;
+            background-color: var(--texto-blanco);
+            color: var(--bg-principal);
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--rojo-neon);
+            color: var(--texto-blanco);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--texto-gris);
+            font-size: 0.9rem;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1rem; }
+            .streaming-container { grid-template-columns: 1fr; padding: 1.5rem; }
+            .contacto-container { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">TrendZone</div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#tendencias">Tendencias</a></li>
+            <li><a href="#musica">Música</a></li>
+            <li><a href="#cine">Cine & Series</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#destacados">Destacados</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <h1>TrendZone</h1>
+        <p>Las tendencias, noticias y entretenimiento que dominan internet en 2026.</p>
+        <a href="#tendencias" class="btn-interactivo">Explorar tendencias</a>
+    </section>
+
+    <section id="tendencias">
+        <h2 class="titulo-seccion">Tendencias de la Semana</h2>
+        <div class="grid-tendencias">
+            
+            <div class="tarjeta">
+                <div class="tarjeta-img">
+                    <img src="https://images.unsplash.com/photo-1484755560693-a4074577af3a?q=80&w=500" alt="Música">
+                </div>
+                <div class="tarjeta-info">
+                    <span class="tag">Música</span>
+                    <h3>El Regreso del Vinilo Digital</h3>
+                    <p>Las plataformas de streaming lanzan formatos interactivos exclusivos para los fans más fieles de la escena actual.</p>
+                    <a href="#" class="btn-leer">Leer más</a>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="tarjeta-img">
+                    <img src="https://images.unsplash.com/photo-1593789198777-f29bc259780e?q=80&w=500" alt="Cine">
+                </div>
+                <div class="tarjeta-info">
+                    <span class="tag">Cine & Series</span>
+                    <h3>El Auge del Formato Corto</h3>
+                    <p>Las miniseries de 5 minutos diseñadas para pantallas móviles conquistan por completo los premios de la crítica.</p>
+                    <a href="#" class="btn-leer">Leer más</a>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <div class="tarjeta-img">
+                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=500" alt="Gaming">
+                </div>
+                <div class="tarjeta-info">
+                    <span class="tag">Videojuegos</span>
+                    <h3>Realidad Virtual Inmersiva</h3>
+                    <p>Nuevos dispositivos de VR eliminan los controles manuales convencionales y prometen una experiencia 100% sensorial.</p>
+                    <a href="#" class="btn-leer">Leer más</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="musica">
+        <h2 class="titulo-seccion">Sonidos que Rompen el Algoritmo</h2>
+        <div class="streaming-container">
+            <div class="streaming-info">
+                <span class="tag" style="color: var(--morado-neon);">Streaming Activo</span>
+                <h3>Neo-Pop Wave & Lo-Fi Latino</h3>
+                <p>La música evoluciona hacia mezclas futuristas con sintetizadores de los años 80, mientras que el ritmo relajado del Lo-Fi se consolida como la opción favorita en todas las salas de estudio del mundo.</p>
+                <a href="#" class="btn-interactivo" style="background: var(--morado-neon);">Escuchar Ahora</a>
+            </div>
+            <div class="imagen-wrapper">
+                <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=600&auto=format&fit=crop" alt="Concierto de música electrónica">
+            </div>
+        </div>
+    </section>
+
+    <section id="cine">
+        <h2 class="titulo-seccion">Directo a tu Pantalla</h2>
+        <div class="streaming-container" style="background-color: var(--bg-principal);">
+            <div class="imagen-wrapper">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=600&auto=format&fit=crop" alt="Set de cine luces de neón">
+            </div>
+            <div class="streaming-info">
+                <span class="tag">Estrenos Destacados</span>
+                <h3>"Código Neón" y "Detrás del Avatar"</h3>
+                <p>Explora producciones de alta fidelidad. Desde distopías ciberpunk con misterios indescifrables hasta documentales profundos que exponen las realidades de los mayores creadores de contenido del planeta.</p>
+                <a href="#" class="btn-interactivo">Ver Detalles</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <h2 class="titulo-seccion">Cultura Visual</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400" alt="Concierto"></div>
+            <div class="galeria-item"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400" alt="Gaming"></div>
+            <div class="galeria-item"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=400" alt="Cine"></div>
+            <div class="galeria-item"><img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=400" alt="Moda"></div>
+        </div>
+    </section>
+
+    <section id="destacados">
+        <h2 class="titulo-seccion">Contenido Destacado</h2>
+        <div class="videos-grid">
+            <div class="imagen-wrapper">
+                <img src="https://images.unsplash.com/photo-1616469829581-73993eb86b02?q=80&w=600&auto=format&fit=crop" alt="Cultura pop y streaming">
+            </div>
+            <div class="imagen-wrapper">
+                <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=600&auto=format&fit=crop" alt="Tendencias juveniles urbanas">
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="contacto-container">
+            <div class="info-contacto">
+                <h2 class="titulo-seccion">Únete a la Zona</h2>
+                <p>¿Tienes alguna sugerencia de contenido o quieres colaborar con la revista digital? Ponte en contacto con el equipo de TrendZone.</p>
+                <div class="rrss-ficticias">
+                    <a href="#">@TrendZone</a>
+                    <a href="#">/TrendZoneOficial</a>
+                </div>
+                <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--texto-gris);">info@trendzone.com</p>
+            </div>
+            <div>
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('¡Mensaje enviado de ejemplo!');">
+                    <input type="text" placeholder="Tu Nombre" required>
+                    <input type="email" placeholder="Tu Correo Electrónico" required>
+                    <textarea placeholder="Escribe tu mensaje aquí..." rows="5" required></textarea>
+                    <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 TrendZone Proyecto Escolar. Diseñado con fines ilustrativos.</p>
+    </footer>
+
+</body>
+</html>
